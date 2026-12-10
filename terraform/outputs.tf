@@ -22,3 +22,23 @@ output "default_sg_id" {
   description = "ID cua Default Security Group da bi go het rule"
   value       = module.vpc.default_sg_id
 }
+
+output "nat_gateway_id" {
+  description = "ID cua NAT Gateway"
+  value       = module.nat_gateway.nat_gateway_id
+}
+
+output "nat_public_ip" {
+  description = "IP public cua NAT Gateway"
+  value       = module.nat_gateway.nat_public_ip
+}
+
+output "public_rt_id" {
+  description = "ID cua public route table"
+  value       = module.route_tables.public_rt_id
+}
+
+output "private_rt_id" {
+  description = "ID cua private route table"
+  value       = module.route_tables.private_rt_id
+}
