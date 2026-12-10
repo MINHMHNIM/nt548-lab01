@@ -27,3 +27,8 @@ variable "private_subnet_cidr" {
   type        = string
   default     = "10.0.2.0/24"
 }
+
+variable "my_ip_cidr" {
+  description = "IP duoc phep SSH vao bastion, dang x.x.x.x/32 (khai bao trong terraform.tfvars)"
+  type        = string
+}

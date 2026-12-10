@@ -31,3 +31,11 @@ module "route_tables" {
   public_subnet_id  = module.vpc.public_subnet_id
   private_subnet_id = module.vpc.private_subnet_id
 }
+
+module "security_groups" {
+  source = "./modules/security_groups"
+
+  ten_du_an  = var.ten_du_an
+  vpc_id     = module.vpc.vpc_id
+  my_ip_cidr = var.my_ip_cidr
+}

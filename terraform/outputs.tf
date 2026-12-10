@@ -42,3 +42,13 @@ output "private_rt_id" {
   description = "ID cua private route table"
   value       = module.route_tables.private_rt_id
 }
+
+output "public_sg_id" {
+  description = "ID cua Security Group cho bastion"
+  value       = module.security_groups.public_sg_id
+}
+
+output "private_sg_id" {
+  description = "ID cua Security Group cho may private"
+  value       = module.security_groups.private_sg_id
+}
