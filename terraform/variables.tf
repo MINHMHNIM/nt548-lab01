@@ -32,3 +32,21 @@ variable "my_ip_cidr" {
   description = "IP duoc phep SSH vao bastion, dang x.x.x.x/32 (khai bao trong terraform.tfvars)"
   type        = string
 }
+
+variable "instance_type" {
+  description = "Loai may EC2"
+  type        = string
+  default     = "t3.micro"
+}
+
+variable "key_name" {
+  description = "Ten key pair dung de SSH"
+  type        = string
+  default     = "vockey"
+}
+
+variable "iam_instance_profile" {
+  description = "Instance profile gan cho EC2 (Learner Lab co san LabInstanceProfile)"
+  type        = string
+  default     = "LabInstanceProfile"
+}

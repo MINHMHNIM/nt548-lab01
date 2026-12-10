@@ -39,3 +39,18 @@ module "security_groups" {
   vpc_id     = module.vpc.vpc_id
   my_ip_cidr = var.my_ip_cidr
 }
+
+module "ec2" {
+  source = "./modules/ec2"
+
+  ten_du_an            = var.ten_du_an
+  instance_type        = var.instance_type
+  key_name             = var.key_name
+  iam_instance_profile = var.iam_instance_profile
+  public_subnet_id     = module.vpc.public_subnet_id
+  private_subnet_id    = module.vpc.private_subnet_id
+  public_sg_id         = module.security_groups.public_sg_id
+  private_sg_id        = module.security_groups.private_sg_id
+
+  depends_on = [module.route_tables]
+}

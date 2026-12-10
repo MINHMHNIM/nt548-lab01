@@ -52,3 +52,31 @@ output "private_sg_id" {
   description = "ID cua Security Group cho may private"
   value       = module.security_groups.private_sg_id
 }
+
+output "bastion_public_ip" {
+  description = "IP public cua bastion"
+  value       = module.ec2.bastion_public_ip
+}
+
+output "private_ip" {
+  description = "IP noi bo cua may private"
+  value       = module.ec2.private_ip
+}
+
+output "ssh_config" {
+  description = "Cau hinh SSH: ssh -F <file> nt548-bastion hoac nt548-private"
+  value       = <<-EOT
+    Host nt548-bastion
+      HostName ${module.ec2.bastion_public_ip}
+      User ec2-user
+      IdentityFile ~/.ssh/labsuser.pem
+      StrictHostKeyChecking accept-new
+
+    Host nt548-private
+      HostName ${module.ec2.private_ip}
+      User ec2-user
+      IdentityFile ~/.ssh/labsuser.pem
+      ProxyJump nt548-bastion
+      StrictHostKeyChecking accept-new
+  EOT
+}
